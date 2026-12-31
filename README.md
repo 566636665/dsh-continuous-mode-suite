@@ -4,6 +4,8 @@
 
 DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**图形设置页伴生插件 dsh-continuous-mode-settings** 的合并仓库。插件本体代码与上游 v1.13.1 完全一致（零改动）；设置页为本仓库新增作品，补齐上游缺失的图形设置入口。
 
+**仓库地址**：<https://github.com/566636665/dsh-continuous-mode-suite> · 共同维护：[566636665](https://github.com/566636665)（黄智远）与 [gt33a](https://github.com/gt33a)（均具 push 权限）。
+
 ## 来源与署名
 
 - **上游原项目**：[KaFuuChino2006/dsh-continuous-mode](https://github.com/KaFuuChino2006/dsh-continuous-mode)，基线 **v1.13.1**（tag `v1.13.1`）。插件本体（根目录 `index.js`、`client.js`、`cordis.patch.yml`、`contrib/` 等）逐字节保持上游原样；上游 README 原文保留于 [`UPSTREAM-README.md`](UPSTREAM-README.md)。
@@ -17,6 +19,9 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 ├─ contrib/                                                  # 上游配套可靠性插件源码（MIT，独立打包，可选）
 ├─ settings-page/                                            # 新增：伴生图形设置页 @1.0.1
 ├─ LICENSE / README.md / CHANGELOG.md / UPSTREAM-README.md
+├─ upstream-digests.json                                     # 上游 43 文件 sha256 + 官方 tag 包 sha256
+├─ scripts/verify-upstream.mjs                               # 上游漂移审计（离线 / --online）
+├─ scripts/run-tests.mjs                                     # 运行不依赖宿主的 3 个上游测试
 └─ test/ assets/ preview.png                                 # 上游附带测试与素材
 ```
 
@@ -51,6 +56,22 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 ## 已知上游文档偏差（转发须知）
 
 上游 README 声称「设置 → 插件 → dsh-continuous-mode」存在图形开关，但上游各版本（v1.13.1 / v1.14.0 及常见 fork）客户端代码均未实现设置页。本合仓以 `settings-page/` 补齐该入口；转发本仓库时请保留此说明，避免误导接收者。
+
+## 来源校验（provenance）
+
+- [`upstream-digests.json`](upstream-digests.json) 记录导入时 43 个上游文件的 sha256，以及上游 tag `v1.13.1` 官方源码包整包 sha256（`55a793bf…`，见清单）。
+- 校验：`node scripts/verify-upstream.mjs`（离线逐文件比对）；加 `--online` 再下载官方 tag 包比对整包哈希。任一漂移即非零退出。
+- **重打包说明**：本仓库 Release 的 `dsh-continuous-mode-1.13.1.tgz` 为 `pnpm pack` 重打包产物，其整包 sha256 与上游 Release 资产不同属正常；文件级同一性以上述 digest 清单为准。
+
+## 测试
+
+- 不依赖 DSH 宿主：`node scripts/run-tests.mjs`（client-style / review-gate / task-reliability-advisory 共 3 个文件）。
+- 依赖宿主：`test/task-reliability-{autotrack,goal-guard,ownership}.test.mjs` 经 `contrib/dsh-task-reliability/lib/util.js` 引用宿主包 `dsh-shared`，纯 Node 下模块不存在；请在 DSH 运行环境内执行。
+
+## 问题归属
+
+- **本合仓的问题**（设置页、文档、打包、发行）：提到本仓库 Issues。
+- **上游插件本体的问题**：提到 [上游仓库](https://github.com/KaFuuChino2006/dsh-continuous-mode)；根 `package.json` 的 repository/homepage/bugs 字段指向上游，系保持上游字节同一性的必然结果，不代表本合仓的issue 入口。
 
 ## 声明
 

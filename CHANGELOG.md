@@ -16,12 +16,22 @@
   - 表单 6 项：`autoEnable` + 5 个复核预算限额（范围校验、保存/放弃、写入原生 profile 配置）。
   - 1.0.0 → 1.0.1：修复 `useSyncExternalStore` 传入未绑定 store 方法导致设置栏渲染空白的问题。
 - 文档：本 `CHANGELOG.md`、替换版 `README.md`、叠加共同作者版权行的 `LICENSE`、`settings-page/LICENSE`。
+- `upstream-digests.json`：43 个上游文件 sha256 + 上游 tag v1.13.1 官方源码包整包 sha256（provenance 锚点）。
+- `scripts/verify-upstream.mjs`：上游漂移审计（离线逐文件；`--online` 校验官方 tag 包整包哈希）。
+- `scripts/run-tests.mjs`：运行 3 个不依赖 DSH 宿主的上游测试；README 注明其余 3 个需宿主环境。
+- README 增补：仓库地址与共同维护者、来源校验、测试、问题归属（本仓 vs 上游）、重打包说明。
 
 ### 验证（2026-12-31，DSH 0.3.0-rc.2 桌面版实测）
 
 - 两入口屏上渲染 6 项设置，默认值与范围提示正确。
 - 双向写入：勾选 `autoEnable` 保存 → profile 补丁落盘 `true` 且 `continuous_mode_enable` 工具出现；取消保存 → 落盘 `false` 且工具消失。
 - 设置页停用/插件停用时入口自动撤下（条件注册机制）。
+
+### 发行
+
+- 远程仓库：<https://github.com/566636665/dsh-continuous-mode-suite>（公开）。
+- 共同维护：566636665（owner）与 gt33a（push 协作者，邀请已接受）。
+- 标签 `suite-v1.0.0`（附注标签）；Release `suite-v1.0.0` 附 `dsh-continuous-mode-1.13.1.tgz` 与 `dsh-continuous-mode-settings-1.0.1.tgz`。
 
 ### 许可
 
