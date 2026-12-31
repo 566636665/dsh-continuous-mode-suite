@@ -7,11 +7,13 @@
 ### 修复（settings-page 1.1.0 → 1.1.1）
 
 - **导出文件名**：1.1.0 的客户端 Blob + 提前 revoke 在 Electron 下使下载滞留为 `<guid>.tmp`。改为宿主只读 `/continuous-mode-settings/api/export` 路由，值取自原生 settings 镜像，`Content-Disposition: attachment; filename="continuous-mode-settings-preset.json"`；客户端仅触发同源下载，不再创建 Blob。
-- 实测：点击导出后下载目录直接出现 `continuous-mode-settings-preset.json`（156 B，六值内容正确），无新增 `.tmp`。
+- 实测：点击导出后下载目录直接出现 `continuous-mode-settings-preset.json`（156 B，六值内容正确；156 B 为 JS 2 空格序列化实测值，PowerShell 4 空格 fixture 为 185 B，二者不同属正常），无新增 `.tmp`。
+- 预设校验改为可复跑：`scripts/test-presets.mjs`（15 用例，vm 加载 `__test.validatePreset`）。
 
 ### 发行
 
-- 标签 `suite-v1.1.1`（附注）；Release 附 `dsh-continuous-mode-1.13.1.tgz`（根 README 更新重打包）与 `dsh-continuous-mode-settings-1.1.1.tgz`。
+- 标签 `suite-v1.1.1`（附注）；Release 附 `dsh-continuous-mode-1.13.1.tgz` 与 `dsh-continuous-mode-settings-1.1.1.tgz`。
+- **发行修正（独立复核 REVISE 后整改）**：初版根 tgz 误用 README 修订前的树打包（内附旧 README）。已改为「先提交文档/测试修订、再从 HEAD 重打包」，替换 Release 双资产并将附注标签移至修正提交；README 不再硬编码本仓重打包字节数（随重打包变化，以 Release 资产为准）。
 - 插件本体代码仍与上游 v1.13.1 逐字节一致。
 
 ## suite-v1.1.0 — 2026-12-31

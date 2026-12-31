@@ -65,11 +65,12 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 
 - [`upstream-digests.json`](upstream-digests.json) 记录导入时 43 个上游文件的 sha256，以及上游 tag `v1.13.1` 官方源码包整包 sha256（`55a793bf…`，见清单）。
 - 校验：`node scripts/verify-upstream.mjs`（离线逐文件比对）；加 `--online` 再下载官方 tag 包比对整包哈希。任一漂移即非零退出。
-- **重打包说明**：本仓库 Release 的 `dsh-continuous-mode-1.13.1.tgz` 为 `pnpm pack` 重打包产物（552928 B），与上游官方 Release 资产（556818 B，sha256 `1ddbc022f6454d978538c696c239bab7fab22aa04732d06d481a902e0ca6adf9`，已记录于清单 `officialReleaseAsset`）整包哈希不同属正常；文件级同一性以上述 digest 清单为准。
+- **重打包说明**：本仓库 Release 的 `dsh-continuous-mode-1.13.1.tgz` 为 `pnpm pack` 重打包产物（整包大小/哈希随每次重打包变化，以 Release 资产为准），与上游官方 Release 资产（556818 B，sha256 `1ddbc022f6454d978538c696c239bab7fab22aa04732d06d481a902e0ca6adf9`，已记录于清单 `officialReleaseAsset`）整包哈希不同属正常；文件级同一性以上述 digest 清单为准。
 
 ## 测试
 
 - 不依赖 DSH 宿主：`node scripts/run-tests.mjs`（client-style / review-gate / task-reliability-advisory 共 3 个文件）。
+- 预设校验：`node scripts/test-presets.mjs`（vm 加载 settings-page/client.js 的 `__test.validatePreset`，14 用例，含越界/非整数/字符串数字/未知键/非布尔/空对象/部分键）。
 - 依赖宿主：`test/task-reliability-{autotrack,goal-guard,ownership}.test.mjs` 经 `contrib/dsh-task-reliability/lib/util.js` 引用宿主包 `dsh-shared`，纯 Node 下模块不存在；请在 DSH 运行环境内执行。
 
 ## 问题归属
