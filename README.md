@@ -70,7 +70,7 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 ## 测试
 
 - 不依赖 DSH 宿主：`node scripts/run-tests.mjs`（client-style / review-gate / task-reliability-advisory 共 3 个文件）。
-- 预设校验：`node scripts/test-presets.mjs`（vm 加载 settings-page/client.js 的 `__test.validatePreset`，14 用例，含越界/非整数/字符串数字/未知键/非布尔/空对象/部分键）。
+- 预设校验：`node scripts/test-presets.mjs`（vm 加载 settings-page/client.js 的 `__test.validatePreset`，15 用例，含越界/非整数/字符串数字/未知键/非布尔/空对象/部分键/边界值）。
 - 依赖宿主：`test/task-reliability-{autotrack,goal-guard,ownership}.test.mjs` 经 `contrib/dsh-task-reliability/lib/util.js` 引用宿主包 `dsh-shared`，纯 Node 下模块不存在；请在 DSH 运行环境内执行。
 
 ## 问题归属

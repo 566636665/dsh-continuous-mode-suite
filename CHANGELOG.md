@@ -7,7 +7,7 @@
 ### 修复（settings-page 1.1.0 → 1.1.1）
 
 - **导出文件名**：1.1.0 的客户端 Blob + 提前 revoke 在 Electron 下使下载滞留为 `<guid>.tmp`。改为宿主只读 `/continuous-mode-settings/api/export` 路由，值取自原生 settings 镜像，`Content-Disposition: attachment; filename="continuous-mode-settings-preset.json"`；客户端仅触发同源下载，不再创建 Blob。
-- 实测：点击导出后下载目录直接出现 `continuous-mode-settings-preset.json`（156 B，六值内容正确；156 B 为 JS 2 空格序列化实测值，PowerShell 4 空格 fixture 为 185 B，二者不同属正常），无新增 `.tmp`。
+- 实测：点击导出后下载目录直接出现 `continuous-mode-settings-preset.json`（156 B，六值内容正确），无新增 `.tmp`。字节核算：`JSON.stringify(v,null,2)`=155 B + 末尾换行 1 B = 156 B，与下载实测一致；PowerShell `ConvertTo-Json` fixture 为 4 空格缩进 + UTF-8 BOM(3 B) 共 185 B，二者不同属正常。
 - 预设校验改为可复跑：`scripts/test-presets.mjs`（15 用例，vm 加载 `__test.validatePreset`）。
 
 ### 发行
