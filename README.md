@@ -61,7 +61,7 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 
 - [`upstream-digests.json`](upstream-digests.json) 记录导入时 43 个上游文件的 sha256，以及上游 tag `v1.13.1` 官方源码包整包 sha256（`55a793bf…`，见清单）。
 - 校验：`node scripts/verify-upstream.mjs`（离线逐文件比对）；加 `--online` 再下载官方 tag 包比对整包哈希。任一漂移即非零退出。
-- **重打包说明**：本仓库 Release 的 `dsh-continuous-mode-1.13.1.tgz` 为 `pnpm pack` 重打包产物，其整包 sha256 与上游 Release 资产不同属正常；文件级同一性以上述 digest 清单为准。
+- **重打包说明**：本仓库 Release 的 `dsh-continuous-mode-1.13.1.tgz` 为 `pnpm pack` 重打包产物（552928 B），与上游官方 Release 资产（556818 B，sha256 `1ddbc022f6454d978538c696c239bab7fab22aa04732d06d481a902e0ca6adf9`，已记录于清单 `officialReleaseAsset`）整包哈希不同属正常；文件级同一性以上述 digest 清单为准。
 
 ## 测试
 

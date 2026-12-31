@@ -47,5 +47,11 @@
     "test/task-reliability-goal-guard.test.mjs": "fdfa7dee91785afe85754053957e02cf940bcdcb2ace10260d8274baa63e3fc1",
     "test/task-reliability-ownership.test.mjs": "56a63fc442ff22eb2a05c2d5943578cdd0483d78159d0ca4bf6618c33cab0e86"
   },
-  "tarballSha256": "55a793bfeee688398a2200904b04ed622f42326087c238adbd164a4d9bdf9235"
+  "tarballSha256": "55a793bfeee688398a2200904b04ed622f42326087c238adbd164a4d9bdf9235",
+  "officialReleaseAsset": {
+    "name": "dsh-continuous-mode-1.13.1.tgz",
+    "size": 556818,
+    "sha256": "1ddbc022f6454d978538c696c239bab7fab22aa04732d06d481a902e0ca6adf9",
+    "note": "upstream GitHub Release asset; our repack differs by design (pnpm pack), file-level identity anchored in files map"
+  }
 }
