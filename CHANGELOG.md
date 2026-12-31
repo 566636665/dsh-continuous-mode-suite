@@ -1,5 +1,19 @@
 # Changelog
 
+## suite-v1.1.1 — 2026-12-31
+
+作者：黄智远（566636665）、gt33a（共同制作）。
+
+### 修复（settings-page 1.1.0 → 1.1.1）
+
+- **导出文件名**：1.1.0 的客户端 Blob + 提前 revoke 在 Electron 下使下载滞留为 `<guid>.tmp`。改为宿主只读 `/continuous-mode-settings/api/export` 路由，值取自原生 settings 镜像，`Content-Disposition: attachment; filename="continuous-mode-settings-preset.json"`；客户端仅触发同源下载，不再创建 Blob。
+- 实测：点击导出后下载目录直接出现 `continuous-mode-settings-preset.json`（156 B，六值内容正确），无新增 `.tmp`。
+
+### 发行
+
+- 标签 `suite-v1.1.1`（附注）；Release 附 `dsh-continuous-mode-1.13.1.tgz`（根 README 更新重打包）与 `dsh-continuous-mode-settings-1.1.1.tgz`。
+- 插件本体代码仍与上游 v1.13.1 逐字节一致。
+
 ## suite-v1.1.0 — 2026-12-31
 
 作者：黄智远（566636665）、gt33a（共同制作）。

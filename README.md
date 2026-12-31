@@ -35,7 +35,7 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
 两个包分别安装（顺序不限）：
 
 1. **插件本体**：Release 附件 `dsh-continuous-mode-1.13.1.tgz`，或 `dsh plugin add github:<owner>/<repo>`（根目录即插件包），或本地路径 `dsh plugin add <仓库目录>`。
-2. **设置页**：Release 附件 `dsh-continuous-mode-settings-1.1.0.tgz`，或本地路径 `dsh plugin add <仓库目录>/settings-page`。
+2. **设置页**：Release 附件 `dsh-continuous-mode-settings-1.1.1.tgz`，或本地路径 `dsh plugin add <仓库目录>/settings-page`。
 
 安装后刷新或重开 DSH。设置页仅在宿主提供 `dsh-continuous-mode` 配置时自动出现（`configForms.whileServed` 条件注册），插件被停用时设置页自动撤下。
 
@@ -46,13 +46,14 @@ DeepSeek Harness「持续质量模式」插件 **dsh-continuous-mode** 与其**�
   - 设置对话框 →「持续模式」栏；
   - 插件页 → dsh-continuous-mode 行 → 配置箭头。
 - 表单 6 项：`autoEnable`（允许 AI 自主选择，默认关）与 5 个复核预算限额（默认 48 / 1440 / 1024 / 3 / 20，带范围校验）。保存即写入 profile 原生配置；`autoEnable` 即时生效，数值限额于插件下次挂载生效。
-- **预设（v1.1.0）**：`恢复默认` 将六值暂存为默认；`导出 JSON` 下载当前六值预设文件；`导入 JSON` 读取预设文件（键白名单 + 类型 + 整数范围校验，允许部分键），暂存后仍需保存才写入。
+- **预设（v1.1.0，导出 v1.1.1 改进）**：`恢复默认` 将六值暂存为默认；`导出 JSON` 经宿主只读 `/export` 路由以 `Content-Disposition` 直接下载 `continuous-mode-settings-preset.json`（v1.1.1 起不再用客户端 Blob，修复 Electron 下滞留 `.tmp` 的问题）；`导入 JSON` 读取预设文件（键白名单 + 类型 + 整数范围校验，允许部分键），暂存后仍需保存才写入。
 - **实时门控指示（v1.1.0）**：`autoEnable` 旁徽标显示 `continuous_mode_enable` 工具当前是否注册（宿主只读路由 `/continuous-mode-settings/api/gate`，3 秒轮询，需会话鉴权）。注意：上游插件的工具注册态在**下一次提示装配或插件重挂载**时才随配置刷新，故徽标相对配置变更可能有至多一次装配的滞后；徽标始终反映真实注册态。
 
 ## 相对上游的变更
 
 - 新增 `settings-page/`（dsh-continuous-mode-settings@1.0.1）：以 DSH 原生 configForms + 插槽机制注册设置页；1.0.1 修复 1.0.0 因 store 方法未绑定导致的设置栏空白。
 - `settings-page/` 升级 **1.1.0**：预设（恢复默认 / JSON 导出 / JSON 导入，经 form.mutate 与范围校验）+ autoEnable 实时门控指示（宿主只读 gate 路由）。
+- `settings-page/` 升级 **1.1.1**：导出改服务端驱动下载（`/export` + Content-Disposition），下载直接落成正确 `.json` 文件名。
 - 根 `README.md` 替换为本文件（上游原文存 `UPSTREAM-README.md`）；新增 `CHANGELOG.md`；`LICENSE` 在上游版权行后叠加共同作者版权行。
 - **插件本体代码零改动。**
 

@@ -203,18 +203,14 @@ window.__ModuleLoader__.load({
 
         const resetDefaults = () => { setStaged({ ...DEFAULTS }); setNote(null) }
 
+        // 服务端驱动下载（/export 带 Content-Disposition），文件名由宿主给定，
+        // 不再使用 Blob + 提前 revoke（Electron 下曾滞留 .tmp）。
         const exportJson = () => {
-          const payload = {}
-          for (const k of KEYS) payload[k] = shown[k]
-          const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' })
-          const url = URL.createObjectURL(blob)
           const a = document.createElement('a')
-          a.href = url
-          a.download = 'continuous-mode-settings-preset.json'
+          a.href = '/continuous-mode-settings/api/export'
           document.body.appendChild(a)
           a.click()
           a.remove()
-          setTimeout(() => URL.revokeObjectURL(url), 1000)
         }
 
         const onImportFile = async (event) => {
