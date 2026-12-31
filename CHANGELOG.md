@@ -1,0 +1,28 @@
+# Changelog
+
+## suite-v1.0.0 — 2026-12-31
+
+作者：黄智远（566636665）、gt33a（共同制作）。
+
+### 基线
+
+- 导入上游 [KaFuuChino2006/dsh-continuous-mode](https://github.com/KaFuuChino2006/dsh-continuous-mode) **v1.13.1**（tag `v1.13.1`）全部源码与素材；**插件本体代码零改动**。
+- 上游 README 原文保留为 `UPSTREAM-README.md`。
+
+### 新增
+
+- `settings-page/`：**dsh-continuous-mode-settings@1.0.1** 伴生图形设置页。
+  - 以 DSH 原生 `configForms` + `plugins.row.config` / `settings.section` 插槽注册两个等价设置入口；`whileServed` 条件注册，宿主不提供服务时自动撤下。
+  - 表单 6 项：`autoEnable` + 5 个复核预算限额（范围校验、保存/放弃、写入原生 profile 配置）。
+  - 1.0.0 → 1.0.1：修复 `useSyncExternalStore` 传入未绑定 store 方法导致设置栏渲染空白的问题。
+- 文档：本 `CHANGELOG.md`、替换版 `README.md`、叠加共同作者版权行的 `LICENSE`、`settings-page/LICENSE`。
+
+### 验证（2026-12-31，DSH 0.3.0-rc.2 桌面版实测）
+
+- 两入口屏上渲染 6 项设置，默认值与范围提示正确。
+- 双向写入：勾选 `autoEnable` 保存 → profile 补丁落盘 `true` 且 `continuous_mode_enable` 工具出现；取消保存 → 落盘 `false` 且工具消失。
+- 设置页停用/插件停用时入口自动撤下（条件注册机制）。
+
+### 许可
+
+- MIT。上游部分 © 2026 KaFuuChino2006；新增部分 © 2026 黄智远、gt33a。再分发须保留全部声明。
